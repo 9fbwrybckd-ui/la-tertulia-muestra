@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d3f16">
+<title>Demo · La Tertulia · El sabor de Santa Cruz</title>
+<meta name="description" content="Tertu Packs, tortas y postres de La Tertulia. Poné la mesa y enviá tu pedido por WhatsApp a la sucursal que elijas.">
+<link rel="icon" href="img/m-fiesta.webp">
+<link rel="preload" as="image" href="img/portada.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{--oliva:#5b5d22;--monte:#3d3f16;--crema:#f8f0dc;--azul:#1f3b73;--vino:#4a1410;--masa:#efc987;--teja:#b9573a;--oro:#f5c04e;--tinta:#29230f;--t:"Yeseva One",Georgia,serif;--s:"Hanken Grotesk",system-ui,sans-serif;--e:cubic-bezier(.2,.8,.2,1);--m:clamp(18px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 var(--s);background:var(--monte);color:var(--crema);overflow-x:clip;padding-bottom:0}
+img,video{display:block;max-width:100%}img{height:auto}
+video{background:var(--monte)}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}a{color:inherit}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(44px,8.6vw,104px)}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--oro);color:var(--tinta);font-weight:800;text-decoration:none;transition:transform .2s var(--e),background .2s}
+.btn:hover{background:#ffd573}.btn:active{transform:scale(.96)}
+section{position:relative}
+
+/* el borde trenzado de la empanada separa las secciones */
+.repulgue{position:absolute;z-index:3;left:-12%;top:-19px;width:124%;height:40px;transform:translateX(var(--r,0));pointer-events:none}
+
+/* arriba */
+#top{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) var(--m) 10px;pointer-events:none}
+#top>*{pointer-events:auto}
+.demo{padding:7px 14px;border-radius:999px;background:var(--crema);color:var(--tinta);font-size:14px;font-weight:800}
+.pausa{min-height:44px;padding:0 16px;border-radius:999px;background:#29230fcc;color:var(--crema);font-size:14px;font-weight:800}
+
+/* portada */
+.portada{min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.cine{position:absolute;inset:0;display:flex}
+.cine video{width:100%;height:100%;object-fit:cover}.cine video+video{display:none}
+.cine::after{content:"";position:absolute;inset:0;background:linear-gradient(#3d3f1673,#3d3f1600 30%,#3d3f1600 40%,#3d3f16e0 76%,#3d3f16)}
+.portada .txt{position:relative;padding:84px var(--m) 92px}
+.portada .logo{width:clamp(104px,16vw,170px);margin-bottom:18px}
+h1{font-size:clamp(58px,17.4vw,190px);line-height:.86;letter-spacing:-.02em;margin-left:-.03em}
+h1 span{display:block}
+h1 span:last-child{color:var(--oro)}
+.portada p{margin:18px 0 20px;max-width:32ch;font-size:19px}
+
+/* de la masa a la boca */
+#masa{height:430vh;background:var(--vino)}
+.fijo{position:sticky;top:0;height:100svh;overflow:hidden}
+.capa{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.capa.on{opacity:1}
+.capa video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--e)}
+.capa.on video{transform:none}
+.fijo::after{content:"";position:absolute;inset:0;background:linear-gradient(#4a1410b3,#4a141000 26%,#4a141000 46%,#4a1410f2 82%);pointer-events:none}
+.pasos{position:absolute;z-index:2;inset:auto var(--m) 100px;display:grid}
+.paso{grid-area:1/1;align-self:end;opacity:0;transform:translateY(26px);transition:opacity .3s,transform .55s var(--e);visibility:hidden}
+.paso.on{opacity:1;transform:none;visibility:visible}
+.paso h2{font-size:clamp(66px,19vw,190px);line-height:.86;color:var(--masa)}
+.paso p{margin-top:12px;font-size:20px;max-width:28ch}
+.paso .btn{margin-top:18px}
+.trenza{position:absolute;z-index:2;top:30px;left:var(--m);width:min(250px,60vw);overflow:visible}
+.trenza path{fill:#f8f0dc33;transition:fill .4s}.trenza path.on{fill:var(--masa)}
+
+/* la mesa */
+#mesa{padding:50px 0 64px;background-color:#fff;background-image:linear-gradient(90deg,#1f3b7399 50%,#0000 50%),linear-gradient(#1f3b7399 50%,#0000 50%);background-size:64px 64px;color:var(--tinta)}
+#mesa .cab{margin:0 var(--m) 8px;padding:14px 20px 16px;background:var(--crema);border-radius:6px;box-shadow:0 10px 24px #1a24472e;transform:rotate(-1.2deg);max-width:620px}
+#mesa .cab h2{color:var(--azul)}
+#mesa .cab p{margin-top:8px;font-size:18px}
+.platos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px;max-width:640px;margin:0 auto}
+.plato{position:relative;aspect-ratio:1;border-radius:50%;padding:0;background:radial-gradient(#fff 0 55%,#e7e9ee 56% 58%,#fdfdfd 59%);box-shadow:0 8px 16px #1a244752,0 1px 0 #fff inset}
+.plato:disabled{cursor:default}
+.plato img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%;animation:sirve .55s var(--e) both}
+.plato.caja img{border-radius:8px;border:5px solid #f7f1e2;inset:4%;width:92%;height:92%;rotate:var(--g);box-shadow:0 6px 12px #1a244759}
+.plato.caja{background:none;box-shadow:none}
+@keyframes sirve{from{transform:translateY(90px) scale(.5) rotate(14deg);opacity:0}}
+.plato b{position:absolute;z-index:1;right:0;top:0;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:var(--teja);color:#fff;display:grid;place-items:center;font-size:16px}
+.plato.total{background:var(--azul);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 8px 16px #1a244766,0 0 0 6px #fff inset}
+.plato.total{container-type:inline-size}.plato.total strong{font:400 calc(var(--l)*1cqw)/1 var(--t);white-space:nowrap}
+.plato.total small{font-size:14px;font-weight:800}
+.hay{margin:18px var(--m) 0;min-height:56px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.3}
+.hay span{padding:8px 16px;background:var(--crema);border-radius:14px}
+.fuente{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--m);padding:14px var(--m) 8px;scrollbar-width:none}
+.fuente{padding-bottom:16px}
+.fuente::-webkit-scrollbar,.gustos::-webkit-scrollbar{display:none}
+.fuente button{flex:0 0 118px;scroll-snap-align:start;padding:6px 6px 9px;border-radius:18px;background:var(--crema);text-align:left;line-height:1.2;box-shadow:0 6px 14px #1a244738;transition:transform .2s var(--e)}
+.fuente button:active{transform:translateY(-8px) scale(.97)}
+.fuente img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:6px}.fuente img{aspect-ratio:1.25}
+.fuente b{display:block;font-size:15px;min-height:2.4em}.fuente span{font-size:15px}
+
+/* tertu packs */
+#packs{background:var(--oliva)}
+.jarra{position:relative;height:84svh;min-height:480px;display:grid;align-items:end;overflow:hidden;padding:0 var(--m) 40px}
+.jarra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jarra::after{content:"";position:absolute;inset:0;background:linear-gradient(#5b5d2200 35%,#5b5d22e6 78%,var(--oliva))}
+.jarra div{position:relative;z-index:1}.jarra p{margin-top:12px;font-size:19px;max-width:32ch}
+.pack{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--c);color:var(--k,var(--crema));overflow:hidden}
+.pack .f{position:relative;overflow:hidden}
+.pack .f img{width:100%;height:100%;object-fit:cover;object-position:50% var(--y,70%)}
+.pack .d{padding:20px var(--m) 100px}
+.pack h3{font-size:clamp(46px,13vw,92px)}
+.pack ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:12px 0 16px;line-height:1.2}
+.pack li{display:flex;align-items:baseline;gap:8px;font-size:16px;padding:5px 0}
+.pack li b{font:400 26px/1 var(--t);min-width:1.1em}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pie strong{font:400 34px/1 var(--t);white-space:nowrap}
+
+/* tortas */
+#tortas{background:var(--bt,#e9d5c0);color:var(--tinta);transition:background .6s;padding:58px 0 120px}
+#tortas>h2{padding:0 var(--m);font-size:clamp(40px,8.6vw,104px)}
+.torta{display:grid;gap:18px}
+.vista{position:relative;height:clamp(200px,calc(100svh - 580px),86vw);margin-top:6px;overflow:hidden}
+.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vista .entera{object-position:var(--x,40%) 50%}.vista .corte{object-position:50% 80%}
+.vista .corte{transform:translateX(101%);transition:transform .7s var(--e)}
+.vista.cortada .corte{transform:none}
+.vista .entera{animation:llega .6s var(--e)}
+@keyframes llega{from{transform:scale(1.14);opacity:.2}}
+.ficha{padding:0 var(--m)}
+.ficha h3{font-size:clamp(34px,9vw,68px)}
+.ficha p{margin:8px 0 14px;max-width:42ch}
+.tam{display:flex;gap:6px;margin-bottom:16px}
+.tam button{flex:1 1 0;min-height:56px;padding:4px;line-height:1.1;border-radius:999px;background:#ffffffa6;font-weight:800;font-size:16px}
+.tam b{display:block;font:400 22px/1 var(--t)}.tam small{font-size:14px}
+.tam button[aria-pressed=true]{background:var(--tinta);color:var(--crema)}
+.gustos{display:flex;gap:10px;overflow-x:auto;padding:14px var(--m);scrollbar-width:none}
+.gustos button{flex:0 0 76px;height:76px;border-radius:50%;padding:0;transition:transform .3s var(--e)}
+.gustos img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.gustos [aria-pressed=true]{transform:scale(1.12);box-shadow:0 0 0 4px var(--tinta)}
+
+/* dulces */
+#dulces{background:var(--teja);padding:88px 12px 84px}
+#dulces>h2{padding:0 calc(var(--m) - 12px) 26px}
+.mos{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1300px;margin:auto}
+.dul{border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--vino)}
+.dul.g,.dul.a{grid-column:span 2}
+.dul>img,.dul>video{width:100%;height:100%;aspect-ratio:1;object-fit:cover}.dul.g>img,.dul.g>video{aspect-ratio:1/.92}
+.dul>div{padding:14px;display:grid;align-content:space-between}
+.dul.a{grid-template:1fr/1fr 1fr}.dul.a>div{align-content:end}.dul.a:last-child>img{order:2}
+.dul h3{font-size:23px}.dul.g h3{font-size:clamp(38px,8vw,58px)}.dul.a h3{font-size:clamp(27px,3.4vw,44px)}
+.dul p{font-size:16px;margin-top:8px;max-width:38ch}
+.dul .pie{padding:0;margin-top:10px}.dul .pie strong{font-size:24px}
+.mas{min-height:46px;padding:0 18px;border-radius:99px;background:var(--oro);color:var(--tinta);font-weight:800}
+.mas:active{transform:scale(.94)}
+
+/* en el local */
+#local{min-height:112svh;display:grid;align-items:end;overflow:hidden;background:var(--monte)}
+#local>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#local::after{content:"";position:absolute;inset:0;background:linear-gradient(#3d3f1600 25%,#3d3f16e6 80%)}
+#local .t{position:relative;z-index:1;padding:0 var(--m) 110px;display:grid;gap:20px}
+#local .s{width:46vw;max-width:270px;aspect-ratio:3/4;object-fit:cover;border:7px solid var(--crema);border-radius:14px;rotate:3deg;justify-self:end}
+#local p{font-size:19px;max-width:34ch;margin-top:12px}
+
+/* sucursales */
+#donde{background:#f6eee2;color:var(--tinta);padding:92px 0 0;overflow:hidden}
+#donde .repulgue{top:-19px}
+#donde h2,#donde .suc{margin:0 var(--m)}
+#donde h2{color:var(--oliva)}
+.suc{position:relative;z-index:1;padding-top:24px;display:grid;gap:12px}
+.suc article{background:#fffdf8;border-radius:20px;padding:20px;box-shadow:0 10px 30px #4a14101f}
+.suc h3{font-size:32px;color:var(--teja)}.suc p{margin:6px 0 14px}
+.suc div{display:flex;flex-wrap:wrap;gap:8px}
+.suc .btn{min-height:48px;padding:0 20px}.lin{background:none;box-shadow:inset 0 0 0 2px var(--tinta)}.lin:hover{background:#29230f14}
+.cate{width:100%;height:auto;margin-top:-20px}
+footer{background:var(--oliva);padding:44px var(--m) 130px;display:grid;gap:14px;justify-items:start}
+footer img{width:150px}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px;font-weight:800}
+footer small{font-size:14px;max-width:60ch}
+
+/* pedido */
+#barra{position:fixed;z-index:25;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 10px 0 22px;border-radius:99px;background:var(--tinta);color:var(--crema);font-weight:800;box-shadow:0 10px 30px #0007;transform:translateY(160%);visibility:hidden;transition:transform .5s var(--e),visibility .5s}
+#barra.hay-algo{transform:none;visibility:visible}
+#barra i{font-style:normal;padding:10px 18px;border-radius:99px;background:var(--oro);color:var(--tinta)}
+dialog{width:min(560px,100%);max-width:none;max-height:92svh;margin:auto auto 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;background:var(--crema);color:var(--tinta);overflow:auto}
+dialog::backdrop{background:#1a1206b3}
+dialog[open]{animation:sirve .45s var(--e)}
+.ch{display:flex;justify-content:space-between;align-items:center}.ch h2{font-size:36px}
+.ch button{min-width:48px;min-height:48px;font-weight:800}
+.lin-p{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #29230f26}
+.lin-p img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.lin-p b{display:block;line-height:1.2}.lin-p small{font-size:15px}
+.can{display:flex;align-items:center;font-weight:800}.can button{width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px}.can span{min-width:30px;text-align:center}
+fieldset{border:0;padding:0;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{font-weight:800;margin-bottom:8px}
+fieldset label{position:relative;display:grid;align-content:center;min-height:56px;padding:8px 14px;border-radius:16px;background:#fff;line-height:1.2;cursor:pointer}
+fieldset input{position:absolute;opacity:0}
+fieldset label:has(:checked){background:var(--oliva);color:#fff}
+fieldset label:has(:focus-visible){outline:3px solid var(--teja)}
+fieldset small{font-size:14px}
+.nom{display:grid;gap:6px;margin:18px 0;font-weight:800}.nom input{min-height:52px;padding:0 16px;border:2px solid #29230f59;border-radius:14px;background:#fff;font-weight:500}
+dialog .btn{width:100%}
+#aviso{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(min-width:860px){
+ .cine video+video{display:block}.cine video{width:33.34%}
+ .cine::after{background:linear-gradient(#3d3f1640,#3d3f1600 35%,#3d3f16d9 82%,#3d3f16)}
+ .capa video{width:46%;margin-left:54%}
+ .fijo::after{background:linear-gradient(90deg,var(--vino) 54%,#4a141000 62%)}
+ .pasos{right:50%;bottom:auto;top:50%;translate:0 -50%}.paso{align-self:center}.paso h2{font-size:clamp(80px,12vw,180px)}
+ #mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px;padding:120px var(--m) 100px}
+ #mesa .cab{margin:0 0 24px;align-self:start}
+ #mesa .lado{grid-column:2;grid-row:1/3}
+ .platos{padding:0;gap:16px}
+ .fuente{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible;padding:0;align-content:start}
+ .jarra video{width:46%;left:54%}.jarra::after{background:linear-gradient(90deg,var(--oliva) 54%,#5b5d2200 62%)}.jarra{align-items:center}.jarra div{max-width:48%}
+ .pack{grid-template:1fr/1fr 1fr}.pack:nth-of-type(even) .f{order:2}
+ .pack .d{align-self:center;padding:40px var(--m)}.pack li{font-size:19px}.pack li b{font-size:40px}
+ .torta{margin-top:20px;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding-left:var(--m)}.vista{height:auto;aspect-ratio:6/5;border-radius:28px}
+ .ficha{padding-left:0}
+ .mos{grid-template-columns:repeat(4,1fr)}.dul:not(.g,.a){grid-template-rows:1fr auto}.dul:not(.g,.a)>img{min-height:0;height:0;min-height:100%;aspect-ratio:auto}
+ #local>video{width:46%;left:54%}#local::after{background:linear-gradient(90deg,var(--monte) 54%,#3d3f1600 62%)}#local{min-height:100svh;align-items:center}#local .t{max-width:50%}#local .s{justify-self:start}
+ .suc{grid-template-columns:1fr 1fr;max-width:1000px}.cate{height:78vh;object-fit:cover;object-position:50% 40%;margin-top:-60px}
+ dialog{margin:auto;border-radius:26px}
+}
+@media(max-height:640px){.pack{position:relative;height:auto;grid-template-rows:auto}.pack .f{min-height:300px}.pack .d{padding-bottom:36px}.paso h2{font-size:clamp(50px,13vh,90px)}.jarra{height:auto}}
+@media(max-height:480px) and (orientation:landscape){#barra{left:auto;width:330px;margin:0}.portada .logo+h1{position:relative}.portada .logo{position:absolute;right:var(--m);top:74px;width:110px;margin:0}h1{font-size:23svh}.portada p{margin:10px 0 12px}}
+@media(max-width:350px){.tam{gap:4px}.tam small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="top"><span class="demo">Demo</span><button class="pausa" id="pausa" aria-pressed="false">Pausar videos</button></div>
+
+<main>
+<section class="portada">
+  <div class="cine">
+    <video muted loop playsinline autoplay poster="img/portada.webp" src="img/portada.mp4" aria-hidden="true"></video>
+    <video muted loop playsinline preload="none" poster="img/azucar.webp" data-src="img/azucar.mp4" aria-hidden="true"></video>
+    <video muted loop playsinline preload="none" poster="img/moco.webp" data-src="img/moco.mp4" aria-hidden="true"></video>
+  </div>
+  <div class="txt">
+    <img class="logo" src="img/marca.webp" width="423" height="345" alt="La Tertulia, desde 2006">
+    <h1><span>El sabor</span><span>de Santa Cruz</span></h1>
+    <p>Empanadas, cuñapés, sonso y tortas para juntarse a charlar.</p>
+    <a class="btn" href="#mesa">Poné la mesa</a>
+  </div>
+</section>
+
+<section id="masa" aria-label="Cómo se hace una empanada">
+  <div class="fijo">
+    <div class="capa on"><video muted loop playsinline preload="none" poster="img/relleno.webp" data-src="img/relleno.mp4" aria-hidden="true"></video></div>
+    <div class="capa"><video muted loop playsinline preload="none" poster="img/trenza.webp" data-src="img/trenza.mp4" aria-hidden="true"></video></div>
+    <div class="capa"><video muted loop playsinline preload="none" poster="img/azucar.webp" data-src="img/azucar.mp4" aria-hidden="true"></video></div>
+    <div class="capa"><video muted loop playsinline preload="none" poster="img/queso.webp" data-src="img/queso.mp4" aria-hidden="true"></video></div>
+    <svg class="trenza" viewBox="0 0 250 40" aria-hidden="true"></svg>
+    <div class="pasos">
+      <div class="paso on"><h2>Relleno</h2><p>Primero va al medio de cada disco de masa.</p></div>
+      <div class="paso"><h2>Trenza</h2><p>Se cierra y el borde queda trenzado, como tiene que ser.</p></div>
+      <div class="paso"><h2>Azúcar</h2><p>Salen doradas y les cae la nevada encima.</p></div>
+      <div class="paso"><h2>Queso</h2><p>Y acá se termina la explicación.</p><button class="btn" data-add="fiesta">Quiero 24 empanadas, Bs 159</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="mesa">
+  <div class="cab"><h2>Poné la mesa</h2><p>Tocá algo y se sirve. Tocá el plato y se va.</p></div>
+  <div class="fuente" id="fuente"></div>
+  <div class="lado"><div class="platos" id="platos"></div><p class="hay" id="hay"></p></div>
+</section>
+
+<section id="packs">
+  <div class="jarra"><video muted loop playsinline preload="none" poster="img/moco.webp" data-src="img/moco.mp4" aria-hidden="true"></video>
+  <div><h2>Tertu Packs</h2><p>La caja ya viene armada. Tres de los cuatro traen su botella de mocochinchi de 2 litros.</p></div></div>
+  <div id="lpacks"></div>
+</section>
+
+<section id="tortas">
+  <h2>Entera o en porción</h2>
+  <div class="gustos" id="gustos" role="group" aria-label="Elegí la torta"></div>
+  <div class="torta"><div class="vista" id="vista"></div><div class="ficha"><div id="ficha" aria-live="polite"></div></div></div>
+</section>
+
+<section id="dulces"><h2>Uno solo y me voy</h2><div class="mos" id="mos"></div></section>
+
+<section id="local">
+  <video muted loop playsinline preload="none" poster="img/cafe.webp" data-src="img/cafe.mp4" aria-hidden="true"></video>
+  <div class="t"><video class="s" muted loop playsinline preload="none" poster="img/sonso.webp" data-src="img/sonso.mp4" aria-hidden="true"></video>
+  <div><h2>¿Cuál nos tomamos hoy?</h2><p>Capuccino, submarino o caramel macchiato, con un sonso al lado.</p></div></div>
+</section>
+
+<section id="donde">
+  <h2>Dos mesas en la ciudad</h2>
+  <div class="suc">
+    <article><h3>Libertad</h3><p>Calle Libertad, esquina Cañada Strongest</p><div><button class="btn" data-suc="libertad">Pedir acá</button><a class="btn lin" href="https://maps.app.goo.gl/g16yeAbPr8EFJUaT7" target="_blank" rel="noopener">Cómo llegar</a></div></article>
+    <article><h3>Paraguá</h3><p>Av. Paraguá, entre 2do y 3er anillo</p><div><button class="btn" data-suc="paragua">Pedir acá</button><a class="btn lin" href="https://maps.app.goo.gl/KkEqq1Uu8BLHDmJ5A" target="_blank" rel="noopener">Cómo llegar</a></div></article>
+  </div>
+  <img class="cate" src="img/catedral.webp" loading="lazy" width="1400" height="1020" alt="Ilustración de la catedral de Santa Cruz entre palmeras">
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" loading="lazy" width="423" height="428" alt="La Tertulia">
+  <div><a href="https://www.instagram.com/latertulia.bo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@latertulia.bo" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/LaTertuliaoficial" target="_blank" rel="noopener">Facebook</a></div>
+  <p>Hacen envíos. También están en Pedidos Ya.</p>
+  <small>Página de muestra hecha por Brandwave con las fotos, los videos y los precios de los catálogos de La Tertulia. Todo se puede cambiar.</small>
+</footer>
+
+<button id="barra"><span id="btxt"></span><i>Ver pedido</i></button>
+<dialog id="ped" aria-labelledby="pt">
+  <div class="ch"><h2 id="pt">Tu mesa</h2><button id="cerrar">Cerrar</button></div>
+  <div id="lineas"></div>
+  <fieldset><legend>¿A qué sucursal le pedís?</legend>
+    <label><input type="radio" name="suc" value="libertad" checked>Libertad<small>Esq. Cañada Strongest</small></label>
+    <label><input type="radio" name="suc" value="paragua">Paraguá<small>2do y 3er anillo</small></label></fieldset>
+  <fieldset><legend>¿Cómo lo recibís?</legend>
+    <label><input type="radio" name="ent" value="Paso a buscarlo" checked>Paso a buscarlo</label>
+    <label><input type="radio" name="ent" value="Con envío">Con envío</label></fieldset>
+  <label class="nom">Tu nombre (opcional)<input id="nombre" autocomplete="given-name" maxlength="60"></label>
+  <a class="btn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+</dialog>
+<div id="aviso" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PACKS={
+ grande:{n:'Grande',p:235,c:'#5b5d22',y:'74%',q:[[10,'empanadas de queso'],[10,'empanadas de pollo'],[5,'cuñapés']],m:1},
+ mediano:{n:'Mediano',p:159,c:'#1f3b73',y:'76%',q:[[5,'empanadas de queso'],[5,'empanadas de pollo'],[3,'sonsos medianos']],m:1},
+ tipico:{n:'Típico',p:189,c:'#b9573a',y:'66%',q:[[3,'empanadas de queso'],[3,'tamales a la olla'],[2,'empanadas de pollo'],[2,'empanadas de carne'],[5,'cuñapés'],[2,'empanadas de maíz'],[2,'empanadas de arroz'],[1,'sonso grande']],m:0},
+ fiesta:{n:'Tertufiesta',p:159,c:'#4a1410',y:'50%',q:[[8,'empanadas de pollo'],[8,'empanadas de carne'],[8,'empanadas de queso']],m:1}};
+const TORTAS={
+ oreo:['Torta de Oreo','Masa suave de vainilla y chocolate, con brigadeiro de chocolate blanco y crema de cookies & cream.',{1:29,12:168,20:280,30:415},'#c9d3e4'],
+ merengue:['Merengue con frutos rojos','Capas crujientes de merengue, crema montada, frutilla natural y salsa de frutos rojos.',{1:29,12:145,20:230,30:345},'#f2c5bd'],
+ chocolate:['Chocolate y brigadeiro','Masa húmeda de chocolate intenso, manjar de dulce de leche y brigadeiro de chocolate.',{1:29,12:168,20:280,30:415},'#dcb99c'],
+ dulce:['Dulce de leche','Masa húmeda de vainilla, manjar y crema suave de dulce de leche.',{1:25,12:145,20:230,30:345},'#efd19b'],
+ milhojas:['Mil hojas','Capas finas de hojaldre con manjar y crema de dulce de leche.',{1:29,12:150,20:280,30:350},'#ead9b8'],
+ mocca:['Torta de mocca','Masa húmeda de chocolate con notas de café y crema mocca.',{1:25,12:145,20:230,30:345},'#cbb7a4'],
+ limon:['Pie de limón','Base crujiente, relleno cremoso de limón y merengue suizo.',{1:19,12:150},'#dfe3a4'],
+ missi:['Tarta Mississippi','Base húmeda de chocolate, ganache semiamargo y crema montada.',{1:25,12:100},'#d9cdbf'],
+ brazo:['Brazo gitano','Bizcocho de vainilla con dulce de leche cremoso y coco rallado.',{1:8.5,12:70},'#f0dcae']};
+const DULCES={
+ pavlova:['Pavlova de frutilla',29,'g','Merengue crujiente por fuera y suave por dentro, con dulce de leche, crema y frutilla natural.'],
+ brownie:['Brownie con manjar',12,''],tres:['Tres leches',14,''],
+ matilda:['Cuchareable Matilda',35,'g','Chocolate intenso con brigadeiro y manjar de dulce de leche. Se come con cuchara, directo del vaso.','matilda'],
+ tartaleta:['Tartaleta de limón',13,''],missip:['Mississippi personal',15,''],
+ bombon:['Bombón de chocolate',4.5,'a'],carrot:['Cuchareable carrot cake',35,'a']};
+const SUC={libertad:['Libertad','59178000741'],paragua:['Paraguá','59177396563']};
+const bs=n=>'Bs '+(n%1?n.toFixed(2).replace('.',','):n);
+const cuantos=t=>t==1?'1 porción':'para '+t;
+/* clave: pack "grande", dulce "tres" o torta "oreo-12" */
+function item(k){const [a,t]=k.split('-');
+ if(PACKS[a])return{n:'Tertu Pack '+PACKS[a].n,p:PACKS[a].p,i:a,caja:1};
+ if(TORTAS[a])return{n:TORTAS[a][0]+', '+cuantos(t),p:TORTAS[a][2][t],i:a,per:+t};
+ return{n:DULCES[a][0],p:DULCES[a][1],i:a}}
+const C=new Map();
+const total=()=>[...C].reduce((s,[k,q])=>s+item(k).p*q,0);
+const unid=()=>[...C.values()].reduce((a,b)=>a+b,0);
+function poner(k,d=1){const q=(C.get(k)||0)+d;q>0?C.set(k,q):C.delete(k);pinta();
+ $('#aviso').textContent=(d>0?'Agregado: ':'Sacado: ')+item(k).n+'. Total '+bs(total())}
+function texto(){const s=$('[name=suc]:checked').value,n=$('#nombre').value.trim();
+ return `¡Hola, La Tertulia ${SUC[s][0]}!${n?' Soy '+n+'.':''} Quiero pedir:\n`+[...C].map(([k,q])=>`• ${q} x ${item(k).n}: ${bs(item(k).p*q)}`).join('\n')+`\n\nTotal: ${bs(total())}\n${$('[name=ent]:checked').value}`}
+function enlace(){$('#wa').href='https://wa.me/'+SUC[$('[name=suc]:checked').value][1]+'?text='+encodeURIComponent(texto())}
+let antes='';
+function pinta(){
+ const L=[...C],P=$('#platos'),huecos=[0,1,2,3,5,6,7,8],giro=[-5,3,6,-3,0,4,-6,2,-4];
+ for(let i=0;i<9;i++){let b=P.children[i];if(!b){b=document.createElement('button');P.append(b)}
+  if(i==4){b.className='plato total';b.innerHTML=`<small>${unid()?'Tu mesa':'Mesa vacía'}</small><strong style="--l:${Math.min(23,148/bs(total()).length).toFixed(1)}">${bs(total())}</strong>`;b.onclick=()=>unid()?abrir():$('#fuente').firstElementChild.focus();continue}
+  const l=L[huecos.indexOf(i)],k=l?l[0]:'';
+  if(b.dataset.k!==k){b.dataset.k=k;b.className='plato'+(k&&item(k).caja?' caja':'');b.style.setProperty('--g',giro[i]+'deg');b.innerHTML=k?`<img src="img/m-${item(k).i}.webp" alt="">`:''}
+  b.querySelector('b')?.remove();if(l&&l[1]>1)b.insertAdjacentHTML('beforeend',`<b>${l[1]}</b>`);
+  b.disabled=!k;b.setAttribute('aria-label',k?'Sacar '+item(k).n:'Plato vacío');b.onclick=k?()=>poner(k,-1):null}
+ let pz=0,mo=0,per=0,dul=0;for(const[k,q]of L){const a=k.split('-')[0];if(PACKS[a]){pz+=q*PACKS[a].q.reduce((s,x)=>s+x[0],0);mo+=q*PACKS[a].m}else if(item(k).per>1)per+=item(k).per*q;else dul+=q}
+ const t=[pz&&pz+' bocaditos',mo&&mo+(mo>1?' mocochinchis':' mocochinchi')+' de 2 litros',per&&'torta para '+per,dul&&dul+(dul>1?' dulces':' dulce')].filter(Boolean);
+ $('#hay').innerHTML='<span>'+(t.length?'Hay '+t.join(', ').replace(/, ([^,]*)$/,' y $1')+(L.length>8?'. El resto está en tu pedido':''):'Empezá por una caja o una torta')+'</span>';
+ barra();$('#btxt').textContent=bs(total());
+ $('#lineas').innerHTML=L.map(([k,q])=>{const x=item(k);return`<div class="lin-p"><img src="img/m-${x.i}.webp" alt=""><div><b>${x.n}</b><small>${bs(x.p*q)}</small></div><div class="can"><button data-m="${k}" aria-label="Quitar uno de ${x.n}">−</button><span>${q}</span><button data-add="${k}" aria-label="Agregar uno de ${x.n}">+</button></div></div>`}).join('');
+ $('#pt').textContent=bs(total());enlace();if(!L.length&&$('#ped').open)$('#ped').close()}
+let enMesa=0;function barra(){$('#barra').classList.toggle('hay-algo',!!C.size&&!enMesa)}
+function abrir(){enlace();$('#ped').showModal()}
+
+$('#fuente').innerHTML=['tipico','oreo-12','grande','merengue-12','pavlova','fiesta','matilda','mediano','limon-12','brownie'].map(k=>{const x=item(k);return`<button data-add="${k}"><img src="img/m-${x.i}.webp" loading="lazy" alt=""><b>${x.caja?x.n.replace('Tertu ',''):x.n}</b><span>${bs(x.p)}</span></button>`}).join('');
+$('#lpacks').innerHTML=Object.entries(PACKS).map(([k,p])=>`<article class="pack" style="--c:${p.c};--y:${p.y}"><div class="f"><img src="img/${k}.webp" loading="lazy" alt="Caja Tertu Pack ${p.n}"></div><div class="d"><h3>${p.n}</h3><ul>${p.q.map(([n,t])=>`<li><b>${n}</b>${t}</li>`).join('')}${p.m?'<li><b>1</b>mocochinchi de 2 litros</li>':''}</ul><div class="pie"><strong>${bs(p.p)}</strong><button class="btn" data-add="${k}">A la mesa</button></div></div></article>`).join('');
+$('#mos').innerHTML=Object.entries(DULCES).map(([k,[n,p,g,d,v]])=>`<article class="dul ${g}">${v?`<video muted loop playsinline preload="none" poster="img/${v}.webp" data-src="img/${v}.mp4" aria-hidden="true"></video>`:`<img src="img/${k}.webp" loading="lazy" alt="${n}">`}<div><h3>${n}</h3>${d?`<p>${d}</p>`:''}<div class="pie"><strong>${bs(p)}</strong><button class="mas" data-add="${k}" aria-label="Agregar ${n}">Agregar</button></div></div></article>`).join('');
+let T='oreo',Z=12;
+$('#gustos').innerHTML=Object.entries(TORTAS).map(([k,t])=>`<button data-t="${k}" aria-label="${t[0]}"><img src="img/m-${k}.webp" loading="lazy" alt=""></button>`).join('');
+function torta(nueva){const t=TORTAS[T];if(!t[2][Z])Z=12;
+ if(nueva)$('#vista').innerHTML=`<img class="entera" src="img/${T}.webp" alt="${t[0]} entera"><img class="corte" src="img/${T}-p.webp" alt="Porción de ${t[0]}">`;
+ requestAnimationFrame(()=>$('#vista').classList.toggle('cortada',Z==1));
+ $('#ficha').innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p><div class="tam">${Object.keys(t[2]).map(z=>`<button data-z="${z}" aria-pressed="${z==Z}"><b>${z}</b><small>${z==1?'porción':'personas'}</small></button>`).join('')}</div><div class="pie"><strong>${bs(t[2][Z])}</strong><button class="btn" data-add="${T}-${Z}">A la mesa</button></div>`;
+ $('#tortas').style.setProperty('--bt',t[3]);$('#vista').style.setProperty('--x',({chocolate:80,oreo:20,merengue:5,mocca:55,dulce:35,milhojas:30}[T]??50)+'%');$$('#gustos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==T))}
+torta(1);
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add)poner(d.add);else if(d.m)poner(d.m,-1);
+ else if(d.t){T=d.t;torta(1)}
+ else if(d.z){Z=+d.z;torta();$(`#ficha [data-z="${Z}"]`).focus({preventScroll:true})}
+ else if(d.suc){$(`[name=suc][value=${d.suc}]`).checked=true;enlace();unid()?abrir():$('#mesa').scrollIntoView()}});
+$('#barra').onclick=abrir;$('#cerrar').onclick=()=>$('#ped').close();
+$('#ped').onclick=e=>{if(e.target==$('#ped'))$('#ped').close()};
+$('#ped').addEventListener('input',enlace);
+
+/* borde trenzado */
+const lob=x=>`M${x} 34C${x-4} 16 ${x+16} 2 ${x+30} 5C${x+40} 8 ${x+38} 30 ${x+22} 36C${x+12} 40 ${x+2} 40 ${x} 34Z`;
+$('.trenza').innerHTML=[0,1,2,3].map(i=>`<path d="${lob(i*58)}" transform="scale(1.08 .95)"/>`).join('');
+$$('#mesa,#packs,#tortas,#dulces,#local,#donde').forEach((s,i)=>s.insertAdjacentHTML('afterbegin',`<svg class="repulgue" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#fbe3b1"/><stop offset=".6" stop-color="#e8b566"/><stop offset="1" stop-color="#b9782f"/></linearGradient><pattern id="p${i}" width="26" height="42" patternUnits="userSpaceOnUse">${[-26,0,26].map(x=>`<path d="${lob(x)}" fill="url(#g${i})" stroke="#9a5f22" stroke-width="1"/>`).join('')}</pattern></defs><rect width="100%" height="42" fill="url(#p${i})"/></svg>`));
+
+/* videos: solo corre lo que se ve */
+let quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;const ven=new Set();
+const va=v=>{const c=v.closest('.capa');if(!quieto&&ven.has(v)&&(!c||c.classList.contains('on'))){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?ven.add(e.target):ven.delete(e.target);va(e.target)}),{rootMargin:'120px'});
+$$('video').forEach(v=>io.observe(v));
+/* sobre la mesa el total ya está en el plato del medio */
+new IntersectionObserver(([e])=>{enMesa=e.isIntersecting;barra()},{rootMargin:'-55% 0px -45% 0px'}).observe($('#platos'));
+const pz=()=>{$('#pausa').textContent=quieto?'Mover videos':'Pausar videos';$('#pausa').setAttribute('aria-pressed',quieto);$$('video').forEach(va)};
+$('#pausa').onclick=()=>{quieto=!quieto;pz()};if(quieto)pz();
+
+/* al bajar */
+const masa=$('#masa'),capas=$$('.capa'),pasos=$$('.paso'),tr=$$('.trenza path'),rep=$$('.repulgue');let pi=-1,pide=0;
+function baja(){pide=0;const r=masa.getBoundingClientRect(),h=innerHeight,i=Math.max(0,Math.min(3,Math.floor(-r.top/(r.height-h)*4)));
+ if(i!=pi){pi=i;capas.forEach((c,n)=>{c.classList.toggle('on',n==i);va(c.firstChild)});pasos.forEach((c,n)=>c.classList.toggle('on',n==i));tr.forEach((c,n)=>c.classList.toggle('on',n<=i))}
+ rep.forEach((s,n)=>{const t=s.parentNode.getBoundingClientRect().top;if(t>-60&&t<h+60)s.style.setProperty('--r',((t/h-.5)*(n%2?9:-9)).toFixed(2)+'%')})}
+addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(baja)},{passive:true});addEventListener('resize',baja);
+pinta();baja();
+</script>
+</body>
+</html>
